@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service Categories</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <h1>Service Categories</h1>
+
+  <table id="category-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Color Name</th>
+        <th>Color Code</th>
+      </tr>
+    </thead>
+    <tbody id="table-body"></tbody>
+  </table>
+
+  <script>
+    const categories = [
+      { id: 1, categoryName: "Pathology",    colorName: "Amber",            categoryColor: "#FFC107" },
+      { id: 2, categoryName: "Other",         colorName: "Gray",             categoryColor: "#808080" },
+      { id: 3, categoryName: "ICPMS",         colorName: "Steel Blue",       categoryColor: "#4682B4" },
+      { id: 4, categoryName: "LCMS",          colorName: "Teal",             categoryColor: "#008080" },
+      { id: 5, categoryName: "UHPLC",         colorName: "Dark Orange",      categoryColor: "#FF8C00" },
+      { id: 6, categoryName: "GCMSMS",        colorName: "Dark Olive Green", categoryColor: "#556B2F" },
+      { id: 7, categoryName: "Colorimetric",  colorName: "Blue Violet",      categoryColor: "#8A2BE2" },
+    ];
+
+    const tbody = document.getElementById("table-body");
+
+    tbody.innerHTML = categories.map(item => `
+      <tr>
+        <td>${item.id}</td>
+        <td>${item.categoryName}</td>
+        <td>${item.colorName}</td>
+        <td>
+          <span class="color-swatch" style="background:${item.categoryColor}"></span> ${item.categoryColor}
+        </td>
+      </tr>
+    `).join("");
+  </script>
+
+</body>
+
+</html>
